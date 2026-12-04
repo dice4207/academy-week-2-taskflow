@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <p class="brand">TaskFlow</p>
+      <nav aria-label="Dashboard"><a href="#tasks">Tasks</a><a href="#quote">Motivation</a></nav>
+    </aside>
+    <main id="tasks">
+      <header><h1>My tasks</h1><p id="stats" aria-live="polite">2 tasks · 1 open</p></header>
+      <p>Plan, track, and finish your work.</p>
+      <ul id="task-list" class="task-grid">
+        <li class="task-card"><strong>Plan the dashboard</strong><span>Done</span></li>
+        <li class="task-card"><strong>Style the task cards</strong><span>Open</span></li>
+      </ul>
+      <section id="quote" class="quote-panel">
+        <h2>Motivation</h2>
+        <p id="quote-status" role="status">One task at a time.</p>
+        
+      </section>
+      <footer><p>TaskFlow lab</p></footer>
+    </main>
+  </div>
+</body>
+</html>

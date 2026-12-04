@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 system-ui; color: #1c2c40; background: #edf2f7; }
+.sidebar, main { padding: 1rem; }
+.task-grid { list-style: none; padding: 0; }
+.task-card { border: 1px solid #bfccd9; background: white; padding: 1rem; margin-bottom: .75rem; }
+/* TODO: Use Flexbox for links and card contents, Grid for cards and dashboard,
+   and a mobile-first breakpoint that moves navigation into a sidebar. */
