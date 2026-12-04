@@ -1,7 +1,156 @@
-* { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.55 system-ui; color: #1c2c40; background: #edf2f7; }
-.sidebar, main { padding: 1rem; }
-.task-grid { list-style: none; padding: 0; }
-.task-card { border: 1px solid #bfccd9; background: white; padding: 1rem; margin-bottom: .75rem; }
-/* TODO: Use Flexbox for links and card contents, Grid for cards and dashboard,
-   and a mobile-first breakpoint that moves navigation into a sidebar. */
+﻿:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #162632;
+  background: #f1f5f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.dashboard {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.sidebar {
+  padding: 1rem;
+  background: #143c3b;
+  color: #fff;
+}
+
+.brand {
+  margin: 0 0 .75rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.sidebar a {
+  padding: .5rem .75rem;
+  border-radius: .45rem;
+  color: #e4f3ef;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+
+.sidebar a:hover {
+  background: #21514e;
+}
+
+.sidebar a:focus-visible {
+  outline: 3px solid #f3ca74;
+  outline-offset: 2px;
+}
+
+main {
+  min-width: 0;
+  width: 100%;
+  max-width: 72rem;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+#stats {
+  margin: .65rem 0 0;
+  color: #27645e;
+  font-weight: 700;
+}
+
+main > p {
+  color: #465c65;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid #d1dddb;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.task-card strong {
+  flex: 1 1 9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-card span {
+  padding: .15rem .55rem;
+  border-radius: .4rem;
+  background: #e0f0eb;
+  color: #1a514b;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.quote-panel {
+  padding: 1rem 1.15rem;
+  border-inline-start: .3rem solid #28776c;
+  background: #e4eeeb;
+}
+
+.quote-panel h2,
+.quote-panel p {
+  margin: 0;
+}
+
+.quote-panel h2 {
+  margin-bottom: .25rem;
+  font-size: 1.15rem;
+}
+
+footer {
+  margin-top: 2rem;
+  color: #465c65;
+  font-size: .875rem;
+}
+
+@media (min-width: 48rem) {
+  .dashboard {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .sidebar {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .sidebar nav {
+    flex-direction: column;
+  }
+}
